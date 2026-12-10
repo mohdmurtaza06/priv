@@ -33,7 +33,9 @@ jobs:
             echo "[$TIMESTAMP] Hourly update #$i" >> activity.log
             git add activity.log
             git commit -m "chore: hourly activity update $i ($TIMESTAMP)"
-            git push origin HEAD:main
             # Small delay to make timestamps distinct
             sleep 1
           done
+          
+          # Push all commits at once
+          git push origin HEAD:main

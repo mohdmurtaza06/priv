@@ -2,8 +2,10 @@ name: Hourly Commits
 
 on:
   schedule:
-    # Every hour at minute 0 (UTC)
-    - cron: '0 * * * *'
+    # Every hour at minute 17 (UTC) to avoid peak load at :00
+    - cron: '17 * * * *'
+    # Backup schedule at minute 47 in case of delays
+    - cron: '47 * * * *'
   workflow_dispatch: # Allow manual trigger
 
 permissions:
